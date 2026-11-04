@@ -106,7 +106,7 @@ impl NetworkMessage {
         };
 
         let content = if message_type.has_payload() {
-            let len = cursor.try_get_u16().ok()? as usize;
+            let len = cursor.try_get_u32().ok()? as usize;
             if len > MAX_MESSAGE_SIZE {
                 panic!("Network message exceeds max allowed size");
             }
@@ -237,7 +237,7 @@ impl NetworkMessage {
         }
 
         if let Some(payload) = self.content.as_ref() {
-            writer.write_u16(payload.len() as u16).await?;
+            writer.write_u32(payload.len() as u32).await?;
             writer.write_all(payload).await?;
         }
 
